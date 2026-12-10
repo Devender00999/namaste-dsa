@@ -20,3 +20,30 @@ var maxProduct = function (nums) {
    }
    return maxProduct;
 };
+
+/**
+ * @param {number[]} nums
+ * @return {number}
+ */
+var maxProduct = function (nums) {
+   let n = nums.length;
+   let lProd = (rProd = 1);
+   let max = -Infinity;
+   for (let i = 0; i < n; i++) {
+      lProd *= nums[i];
+      max = Math.max(lProd, max);
+      if (lProd == 0) {
+         lProd = 1;
+      }
+   }
+
+   for (let i = n - 1; i >= 0; i--) {
+      rProd *= nums[i];
+      max = Math.max(rProd, max);
+      if (rProd == 0) {
+         rProd = 1;
+      }
+   }
+
+   return max;
+};
