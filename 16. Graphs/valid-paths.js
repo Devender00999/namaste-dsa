@@ -1,0 +1,30 @@
+var validPath = function (n, edges, source, destination) {
+   let map = {};
+
+   if (source == destination) return true;
+   for (let [x, y] of edges) {
+      if (!map[x]) map[x] = [];
+      if (!map[y]) map[y] = [];
+      map[x].push(y);
+      map[y].push(x);
+   }
+
+   const q = [source];
+   let visited = new Set();
+   visited.add(source);
+
+   while (q.length) {
+      let curr = q.shift();
+      if (curr == destination) {
+         return true;
+      }
+
+      for (let neighbor of map[curr] || []) {
+         if (!visited.has(neighbor)) {
+            q.push(neighbor);
+            visited.add(neighbor);
+         }
+      }
+   }
+   return false;
+};
